@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "id": "io.github.merzeria.swiftpoint",
+  "name": "Swiftpoint Z3",
+  "version": "1.0.0",
+  "author": "merzeria",
+  "description": "Switch Swiftpoint mouse profiles, DPI, the OLED display and vibration from the bar, through the X1 Control Panel API",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Swiftpoint",
+    "description": "Active mouse profile in the bar, with quick profile, DPI, OLED and vibration controls",
+    "category": "Tools",
+    "allowMultiple": false,
+    "defaultSection": "right",
+    "defaults": {
+      "appPath": "",
+      "showProfileName": true,
+      "pollSeconds": 5
+    },
+    "schema": [
+      {
+        "key": "appPath",
+        "type": "path",
+        "label": "X1 Control Panel executable",
+        "defaultValue": "",
+        "description": "Leave empty to find it automatically. Only used by the Start and Open Control Panel buttons."
+      },
+      {
+        "key": "showProfileName",
+        "type": "boolean",
+        "label": "Show profile name",
+        "defaultValue": true
+      },
+      {
+        "key": "pollSeconds",
+        "type": "integer",
+        "label": "Profile check interval (seconds)",
+        "min": 2,
+        "max": 60,
+        "step": 1,
+        "defaultValue": 5
+      }
+    ]
+  },
+  "license": "MIT"
+}
